@@ -1,0 +1,488 @@
+.page {
+  display: grid;
+  min-height: max(100svh, 700px);
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  color: #111827;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: clip;
+  padding: 48px;
+  isolation: isolate;
+  background: linear-gradient(135deg, #9ca3af, #6b7280, #4b5563);
+}
+
+.panel::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(#ffffff0d 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, #ffffff0d 1px, transparent 1px) 0 0 / 20px 20px,
+    radial-gradient(circle at 43% 65%, #d1d5db33, transparent 58%);
+  content: "";
+}
+
+.wordmark {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 27px;
+}
+
+.links {
+  display: flex;
+  gap: 32px;
+  color: #f0f2f6;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.stage {
+  display: flex;
+  height: 500px;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.right {
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  color-scheme: light;
+  --background: #fff;
+  --foreground: #111827;
+  --muted-foreground: #6b7280;
+  --border: #e5e7eb;
+}
+
+.formLayout {
+  width: 100%;
+  max-width: 420px;
+  min-height: 490px;
+}
+
+.consent {
+  margin-top: 2rem;
+}
+
+.input {
+  height: 48px;
+  border: 1.5px solid #e5e7ebbb;
+  border-radius: 8px;
+  background: #fff;
+  color: #111827;
+  font-size: 16px;
+}
+
+.input::placeholder {
+  color: #757a83;
+}
+
+.input:focus-visible {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px #6366f126;
+}
+
+.submit {
+  height: 48px;
+  border-radius: 8px;
+  background: #111827;
+  color: #fff;
+  font-size: 16px;
+}
+
+.submit:hover:not(:disabled) {
+  background: #222d40;
+  transform: translateY(-2px);
+}
+
+.provider {
+  height: 48px;
+  border: 1.5px solid #e5e7ebbb;
+  border-radius: 8px;
+  background: #fff;
+  color: #111827;
+  font-size: 16px;
+}
+
+.provider:hover:not(:disabled) {
+  background: #f9fafb;
+  color: #111827;
+}
+
+.scene {
+  position: relative;
+  flex: 0 0 550px;
+  height: 400px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ink: #2d2d2d;
+}
+
+.actor {
+  position: absolute;
+  bottom: 0;
+  transform-origin: bottom center;
+  animation: var(--entrance) cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  --eye-x: calc(var(--eye-left) + var(--face-x, 0px));
+  --eye-y: calc(var(--eye-top) + var(--face-y, 0px));
+  --mouth-x: calc(var(--mouth-left) + var(--face-x, 0px));
+  --mouth-y: calc(var(--mouth-top) + var(--face-y, 0px));
+}
+
+.body {
+  width: var(--width);
+  height: var(--height);
+  border-radius: var(--corner, 0);
+  background: var(--color);
+  transform: skewX(var(--lean, var(--body-skew, 0deg))) translateX(var(--body-x, 0px));
+  transform-origin: bottom center;
+  transition: transform 700ms var(--ease), height 700ms var(--ease);
+}
+
+.purple {
+  z-index: 1;
+  left: 70px;
+  --width: 180px;
+  --height: 400px;
+  --color: #6c3ff5;
+  --eye-left: 75px;
+  --eye-top: 25px;
+  --eye-size: 18px;
+  --eye-gap: 32px;
+  --pupil-size: 7px;
+  --mouth-left: 97px;
+  --mouth-top: 57px;
+  --entrance: purple-in 1.2s;
+}
+
+.black {
+  z-index: 2;
+  left: 240px;
+  --width: 120px;
+  --height: 310px;
+  --color: #2d2d2d;
+  --eye-left: 26px;
+  --eye-top: 32px;
+  --eye-size: 16px;
+  --eye-gap: 24px;
+  --pupil-size: 6px;
+  --entrance: black-in 1s 200ms;
+}
+
+.orange {
+  z-index: 3;
+  left: 0;
+  --width: 240px;
+  --height: 150px;
+  --corner: 120px 120px 0 0;
+  --color: #ff9b6b;
+  --eye-left: 112px;
+  --eye-top: 60px;
+  --eye-size: 12px;
+  --eye-gap: 32px;
+  --mouth-left: 126px;
+  --mouth-top: 92px;
+  --face-duration: 200ms;
+  --entrance: orange-in 1.1s 100ms;
+}
+
+.yellow {
+  z-index: 4;
+  left: 310px;
+  --width: 140px;
+  --height: 230px;
+  --corner: 70px 70px 0 0;
+  --color: #e8d754;
+  --eye-left: 52px;
+  --eye-top: 40px;
+  --eye-size: 12px;
+  --eye-gap: 24px;
+  --mouth-left: 40px;
+  --mouth-top: 88px;
+  --face-duration: 200ms;
+  --entrance: yellow-in 1s 300ms;
+}
+
+.eyes,
+.mouth {
+  position: absolute;
+  transition: left var(--face-duration, 700ms) var(--ease), top var(--face-duration, 700ms) var(--ease),
+    border-radius 500ms var(--ease), width 500ms var(--ease), height 500ms var(--ease), transform 500ms var(--ease);
+}
+
+.eyes {
+  top: var(--eye-y);
+  left: var(--eye-x);
+  display: flex;
+  gap: var(--eye-gap);
+}
+
+.eyeball,
+.dot {
+  display: grid;
+  width: var(--eye-size);
+  height: var(--eye-size);
+  place-items: center;
+}
+
+.eyeball {
+  overflow: hidden;
+  border-radius: 50%;
+  background: white;
+}
+
+.eyeball > span,
+.dot > span {
+  width: var(--pupil-size, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translate(var(--look-x, var(--gaze-x, 0px)), var(--look-y, var(--gaze-y, 0px)));
+  transition: transform 120ms ease-out;
+}
+
+.actor[data-blink] .eyeball,
+.actor[data-blink] .dot {
+  scale: 1 0.12;
+}
+
+.mouth {
+  top: var(--mouth-y);
+  left: var(--mouth-x);
+  background: var(--ink);
+}
+
+.purple .mouth {
+  width: 24px;
+  height: 8px;
+  border-radius: 0 0 12px 12px;
+}
+
+.orange .mouth {
+  width: 26px;
+  height: 13px;
+  border-radius: 0 0 13px 13px;
+}
+
+.yellow .mouth {
+  width: 80px;
+  height: 20px;
+  clip-path: path("M0 8.5 Q10 8.5 20 8.5 Q30 8.5 40 8.5 Q50 8.5 60 8.5 Q70 8.5 80 8.5 L80 11.5 Q70 11.5 60 11.5 Q50 11.5 40 11.5 Q30 11.5 20 11.5 Q10 11.5 0 11.5 Z");
+  transition: left 200ms var(--ease), top 200ms var(--ease), clip-path 500ms var(--ease);
+}
+
+.scene:is([data-mood="username"], [data-mood="password"]) .purple {
+  --height: 440px;
+  --lean: calc(var(--body-skew, 0deg) - 12deg);
+  --body-x: 40px;
+}
+
+.scene:is([data-mood="username"], [data-mood="password"]) .black {
+  --lean: calc(var(--body-skew, 0deg) * 1.5);
+}
+
+.scene[data-mutual-gaze] .purple {
+  --eye-x: 85px;
+  --eye-y: 50px;
+  --mouth-x: 106px;
+  --mouth-y: 82px;
+  --look-x: 3px;
+  --look-y: 4px;
+}
+
+.scene[data-mutual-gaze] .black {
+  --eye-x: 32px;
+  --eye-y: 12px;
+  --look-x: 0px;
+  --look-y: -4px;
+  --lean: calc(var(--body-skew, 0deg) * 1.5 + 10deg);
+  --body-x: 20px;
+}
+
+.scene[data-expression="idle"]:is([data-mood="username"], [data-mood="password"]) .purple .mouth {
+  width: 7px;
+  height: 32px;
+  border-radius: 0;
+  transform: translate(13.5px, -28px) skewX(calc(0deg - var(--lean)));
+}
+
+.scene[data-expression="idle"]:is([data-mood="username"], [data-mood="password"]) .orange .mouth {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translateX(6px);
+}
+
+.scene[data-mood="revealed"] .actor {
+  --lean: 0deg;
+  --look-x: -5px;
+  --look-y: -4px;
+}
+
+.scene[data-mood="revealed"] .purple {
+  --eye-x: 50px;
+  --eye-y: 20px;
+  --mouth-x: 72px;
+  --mouth-y: 57px;
+  --look-x: -4px;
+}
+
+.scene[data-mood="revealed"][data-peek] .purple {
+  --look-x: 4px;
+  --look-y: 5px;
+}
+
+.scene[data-mood="revealed"] .black {
+  --eye-x: 10px;
+  --eye-y: 28px;
+  --look-x: -4px;
+}
+
+.scene[data-mood="revealed"] .orange {
+  --eye-x: 80px;
+  --eye-y: 55px;
+  --mouth-x: 94px;
+  --mouth-y: 87px;
+}
+
+.scene[data-mood="revealed"] .yellow {
+  --eye-x: 20px;
+  --eye-y: 35px;
+  --mouth-x: 10px;
+  --mouth-y: 88px;
+}
+
+.scene[data-expression="error"] .purple .mouth,
+.scene[data-expression="error"] .orange .mouth {
+  border-radius: 100px 100px 0 0;
+}
+
+.scene[data-expression="error"] .black .eyeball {
+  scale: 1 0.5;
+  rotate: -20deg;
+  --look-y: -1px;
+}
+
+.scene[data-expression="error"] .black .eyeball + .eyeball {
+  rotate: 20deg;
+}
+
+.scene[data-expression="error"] .yellow .mouth {
+  clip-path: path("M0 8.5 Q10 0.5 20 8.5 Q30 16.5 40 8.5 Q50 0.5 60 8.5 Q70 16.5 80 8.5 L80 11.5 Q70 19.5 60 11.5 Q50 3.5 40 11.5 Q30 19.5 20 11.5 Q10 3.5 0 11.5 Z");
+}
+
+.scene[data-expression="success"] .purple .mouth {
+  width: 30px;
+  height: 16px;
+  border-radius: 0 0 15px 15px;
+}
+
+.scene[data-expression="success"] .orange .mouth {
+  width: 32px;
+  height: 18px;
+  border-radius: 0 0 16px 16px;
+}
+
+.scene[data-expression="success"] .yellow .mouth {
+  clip-path: path("M0 0.5 Q10 8.5 20 12.5 Q30 16.5 40 16.5 Q50 16.5 60 12.5 Q70 8.5 80 0.5 L80 3.5 Q70 11.5 60 15.5 Q50 19.5 40 19.5 Q30 19.5 20 15.5 Q10 11.5 0 3.5 Z");
+}
+
+.scene[data-expression="success"] [data-eye] > span {
+  animation: follow-confetti 5.5s ease-in-out both;
+}
+
+.confetti {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti > span {
+  position: absolute;
+  top: -18px;
+  left: var(--paper-x);
+  width: var(--paper-width);
+  height: calc(var(--paper-width) * 2);
+  border-radius: 2px;
+  background: var(--paper-color);
+  animation: fall var(--paper-duration) linear var(--paper-delay) both;
+}
+
+@keyframes purple-in {
+  from { transform: translate(-150px, 50px) rotate(-15deg) scale(0.3); opacity: 0; }
+  60% { transform: translate(10px, -10px) rotate(3deg) scale(1.05); }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes black-in {
+  from { transform: translateY(-100px) scale(0.5); opacity: 0; }
+  70% { transform: translateY(10px) scale(1.08); }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes orange-in {
+  from { transform: translate(-200px, 80px) rotate(-25deg) scale(0.2); opacity: 0; }
+  65% { transform: translate(15px, -8px) rotate(5deg) scale(1.1); }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes yellow-in {
+  from { transform: translate(200px, 60px) rotate(20deg) scale(0.3); opacity: 0; }
+  65% { transform: translate(-12px, -5px) rotate(-4deg) scale(1.06); }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes fall {
+  to { transform: translate(30px, 160vh) rotate(720deg); }
+}
+
+@keyframes follow-confetti {
+  from { transform: translateY(-5px); }
+  to { transform: translateY(4px); }
+}
+
+@media (width < 1100px) {
+  .page {
+    min-height: 100svh;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    display: none;
+  }
+
+  .right {
+    padding: 24px 16px;
+  }
+
+  .formLayout {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .actor,
+  .scene[data-expression="success"] [data-eye] > span {
+    animation: none;
+  }
+
+  .body,
+  .eyes,
+  .mouth,
+  .eyeball > span,
+  .dot > span {
+    transition: none;
+  }
+
+  .confetti {
+    display: none;
+  }
+}

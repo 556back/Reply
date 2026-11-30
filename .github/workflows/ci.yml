@@ -1,0 +1,140 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+      - dev
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - ".gitignore"
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend-test:
+    name: Backend Tests
+    runs-on: ubuntu-latest
+    env:
+      REPLY_TEST_MYSQL_DSN: root:reply_ci_fixture@tcp(127.0.0.1:13385)/?parseTime=true&loc=Local
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: reply_ci_fixture
+          MYSQL_ROOT_HOST: "%"
+        ports:
+          - 13385:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s
+          --health-retries=15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+          cache: true
+
+      - name: Run Go Tests
+        run: |
+          go test -tags dev ./internal/services/... ./internal/repositories/... ./internal/pkg/... ./internal/oidcclient/... ./internal/migration/... ./internal/bootstrap/... ./internal/ai/... ./internal/handlers/...
+
+  frontend-typecheck:
+    name: Frontend Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "pnpm"
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: |
+          cd web && pnpm install --frozen-lockfile
+
+      - name: Run Typecheck
+        run: |
+          cd web && pnpm typecheck
+
+      - name: Test Widget SDK and Realtime Client
+        working-directory: web
+        run: node --test lib/sdk/reply-widget.test.mjs lib/agent-conversation-realtime.test.mjs components/workspace-switcher.test.mjs
+
+  support-browser:
+    name: Signed Widget and Staff Workflow (MySQL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.17.0
+        ports:
+          - 16334:6334
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: reply_p0
+          MYSQL_USER: reply_ci
+          MYSQL_PASSWORD: reply_ci_fixture
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+        ports:
+          - 13386:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s
+          --health-retries=15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+          cache: true
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - name: Build UI and SDK
+        working-directory: web
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+      - name: Build Go Server
+        run: go build -tags dev -o "$RUNNER_TEMP/reply-e2e" ./cmd/server
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/reply-browser" --no-package-lock playwright@1.62.1
+          node "$RUNNER_TEMP/reply-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Run Signed Support Flow
+        env:
+          REPLY_TEST_QDRANT_PORT: "16334"
+          REPLY_TEST_MYSQL_DSN: reply_ci:reply_ci_fixture@tcp(127.0.0.1:13386)/reply_p0?parseTime=true&loc=Local
+          REPLY_E2E_BINARY: ${{ runner.temp }}/reply-e2e
+          REPLY_PLAYWRIGHT: ${{ runner.temp }}/reply-browser/node_modules/playwright/index.mjs
+          REPLY_E2E_ARTIFACT_DIR: ${{ runner.temp }}/reply-browser-results
+        run: node web/e2e/p0-support.mjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: reply-browser-results-mysql
+          path: ${{ runner.temp }}/reply-browser-results

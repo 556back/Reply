@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>订单详情 · 北岸商店</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/widget.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="brand" data-en="Northbank Store">北岸商店</span>
+      <div class="header-actions">
+        <span class="demo" data-en="Demo store">模拟商店</span>
+        <a id="language" href="/?lang=en-US" lang="en" hreflang="en-US">English</a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="order-heading">
+      <div>
+        <h1 data-en="Order details">订单详情</h1>
+        <p class="order-number"><span data-en="Order">订单</span> <strong>NB-10038</strong></p>
+      </div>
+      <span class="order-status" data-en="Delivered">已签收</span>
+    </div>
+
+    <div class="order-layout">
+      <div class="order-content">
+        <section class="panel" aria-labelledby="order-items">
+          <h2 id="order-items" data-en="Order summary">订单商品</h2>
+          <ul class="items">
+            <li>
+              <div>
+                <h3 data-en="Electric pour-over kettle">温控手冲壶</h3>
+                <p data-en="Matte black · 0.8 L × 1">雾黑 · 0.8 L × 1</p>
+              </div>
+              <span class="price">¥329.00</span>
+            </li>
+            <li>
+              <div>
+                <h3 data-en="Paper coffee filters">手冲咖啡滤纸</h3>
+                <p data-en="02 size · 100 filters × 1">02 号 · 100 片 × 1</p>
+              </div>
+              <span class="price">¥29.00</span>
+            </li>
+          </ul>
+          <dl class="totals">
+            <div><dt data-en="Shipping">运费</dt><dd>¥0.00</dd></div>
+            <div class="paid"><dt data-en="Total paid">实付金额</dt><dd>¥358.00</dd></div>
+          </dl>
+        </section>
+        <section class="panel" aria-labelledby="shipping">
+          <h2 id="shipping" data-en="Delivery history">物流进度</h2>
+          <ol class="timeline">
+            <li><strong data-en="Delivered">已签收</strong> <time datetime="2026-11-21T14:32:00+08:00">11-21 14:32</time></li>
+            <li><span data-en="Parcel shipped">商品已发出</span> <time datetime="2026-11-19T18:05:00+08:00">11-19 18:05</time></li>
+            <li><span data-en="Order paid">订单已支付</span> <time datetime="2026-11-18T10:16:00+08:00">11-18 10:16</time></li>
+          </ol>
+        </section>
+      </div>
+
+      <aside class="panel help" aria-labelledby="help-title">
+        <h2 id="help-title" data-en="After-sales support">售后服务</h2>
+        <p data-en="Ask about returns, refunds, or invoices. You can also request a human agent in chat.">可以咨询退货、退款和发票，也可以在聊天窗口里申请转人工。</p>
+        <button class="support-button" id="support" type="button" disabled>正在连接客服…</button>
+        <p id="support-status" role="status" hidden></p>
+        <div class="questions">
+          <h3 data-en="Questions you can ask">常见咨询</h3>
+          <ul>
+            <li data-en="How many days do I have to return my order?">签收后几天内可以退货？</li>
+            <li data-en="How long does a refund take?">退款多久能到账？</li>
+            <li data-en="How do I request an electronic invoice?">怎么申请电子发票？</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

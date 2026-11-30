@@ -1,0 +1,7 @@
+name = "reply-email-inbound-worker"
+main = "src/index.ts"
+compatibility_date = "2024-11-05"
+
+[vars]
+DESK_WEBHOOK_URL = "https://your-desk.example.com/api/third/email/webhook"
+DESK_WEBHOOK_SECRET = "replace-with-your-email-inbound-secret"
